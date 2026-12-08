@@ -2,123 +2,268 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>運動骰子 · 健康零食</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b100e">
+<title>運動骰子 · 一口健康零食</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@300;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fbf6ec;--card:#fff;--ink:#2b2a26;--mute:#7a766b;--g:#3f8f5a;--g2:#e3f1e7;--o:#f08a3c;--line:#eadfca}
-@media(prefers-color-scheme:dark){:root{--bg:#1c1b18;--card:#272620;--ink:#f1ece0;--mute:#a29d8f;--g:#6cc287;--g2:#26382c;--o:#f6a35e;--line:#3a382f}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,"PingFang TC","Noto Sans TC",sans-serif}
-main{max-width:560px;margin:0 auto;padding:20px 16px 60px}
-h1{font-size:26px;margin:8px 0 2px}
-.sub{color:var(--mute);margin:0 0 20px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
-h2{font-size:14px;color:var(--mute);margin:0 0 10px;font-weight:600;letter-spacing:.05em}
+:root{--bg:#0b100e;--ink:#f3ede1;--mute:#9aa59d;--gold:#e3c98f;--gold2:#b8975a;--sage:#8fbfa0;--glass:rgba(255,255,255,.055);--line:rgba(255,255,255,.12);
+--serif:"Noto Serif TC","Songti TC",serif;--sans:"Noto Sans TC","PingFang TC",sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{margin:0;color:var(--ink);font:300 16px/1.7 var(--sans);min-height:100vh;overflow-x:hidden;background:var(--bg)}
+/* ambient */
+.aura{position:fixed;inset:0;z-index:-2;overflow:hidden}
+.aura i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;animation:float 22s ease-in-out infinite alternate}
+.aura i:nth-child(1){width:60vmax;height:60vmax;left:-20vmax;top:-20vmax;background:#1d4a38}
+.aura i:nth-child(2){width:50vmax;height:50vmax;right:-18vmax;top:25vh;background:#5a4420;animation-delay:-8s;opacity:.38}
+.aura i:nth-child(3){width:45vmax;height:45vmax;left:10vw;bottom:-25vmax;background:#193f46;animation-delay:-14s}
+@keyframes float{to{transform:translate(8vmax,6vmax) scale(1.15)}}
+.grain{position:fixed;inset:0;z-index:-1;opacity:.07;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+main{max-width:520px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 22px 80px}
+.eyebrow{font-size:11px;letter-spacing:.42em;color:var(--gold);text-transform:uppercase;display:flex;justify-content:space-between;align-items:center}
+#snd{background:none;border:0;color:var(--mute);cursor:pointer;font-size:15px;padding:4px}
+h1{font:300 34px/1.35 var(--serif);margin:26px 0 8px;letter-spacing:.04em}
+h1 em{font-style:normal;color:var(--gold)}
+.lead{color:var(--mute);margin:0 0 22px;font-size:15px}
+.stats{display:flex;gap:10px;margin-bottom:34px}
+.stat{flex:1;background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:12px 8px;text-align:center;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.stat b{display:block;font:300 24px/1.2 var(--serif);color:var(--gold)}
+.stat span{font-size:11px;letter-spacing:.15em;color:var(--mute)}
+.sec{margin-bottom:30px}
+.lab{font-size:12px;letter-spacing:.3em;color:var(--mute);margin:0 0 12px;display:flex;align-items:center;gap:10px}
+.lab::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border:1px solid var(--line);background:transparent;color:var(--ink);padding:7px 14px;border-radius:999px;font:inherit;cursor:pointer}
-.chip[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
-.custom{width:70px;padding:7px 10px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;text-align:center}
-.timer{text-align:center;font-size:56px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.02em}
-.bar{height:8px;border-radius:8px;background:var(--g2);overflow:hidden;margin:8px 0 4px}
-.bar i{display:block;height:100%;width:0;background:var(--g);transition:width .5s linear}
-.meta{display:flex;justify-content:space-between;color:var(--mute);font-size:14px}
-#dice{display:block;margin:6px auto 0;width:120px;height:120px;border-radius:26px;border:0;background:var(--o);color:#fff;font-size:64px;cursor:pointer;box-shadow:0 6px 0 rgba(0,0,0,.18);transition:transform .1s}
-#dice:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
-#dice.roll{animation:roll .7s}
-@keyframes roll{0%{transform:rotate(0)}60%{transform:rotate(540deg) scale(1.1)}100%{transform:rotate(720deg)}}
-.hint{text-align:center;color:var(--mute);font-size:14px;margin:12px 0 0}
-#result{display:none}
-.player{position:relative;width:min(100%,315px);aspect-ratio:9/16;margin:0 auto 12px;border-radius:14px;overflow:hidden;background:#000}
-.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.name{font-size:18px;font-weight:600;margin:0 0 6px}
-.tags span{font-size:12px;background:var(--g2);color:var(--g);padding:2px 10px;border-radius:99px;margin-right:6px}
-.row{display:flex;gap:10px;margin-top:12px}
-.btn{flex:1;text-align:center;padding:10px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;cursor:pointer;text-decoration:none}
-.btn.p{background:var(--g);border-color:var(--g);color:#fff}
-.done{text-align:center;display:none}
-footer{color:var(--mute);font-size:13px;text-align:center;margin-top:24px}
+.chip{font:400 14px var(--sans);letter-spacing:.08em;color:var(--ink);background:var(--glass);border:1px solid var(--line);padding:9px 18px;border-radius:99px;cursor:pointer;transition:.3s;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.chip:hover{border-color:rgba(227,201,143,.5)}
+.chip[aria-pressed=true]{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1b1608;border-color:transparent;box-shadow:0 6px 22px -6px rgba(227,201,143,.6)}
+.custom{width:78px;font:400 14px var(--sans);text-align:center;color:var(--ink);background:transparent;border:1px dashed var(--line);border-radius:99px;padding:9px 6px;outline:0}
+.custom:focus{border-color:var(--gold)}
+/* stage */
+.stage{position:relative;margin:38px auto 8px;width:min(320px,82vw);aspect-ratio:1;display:grid;place-items:center}
+.ring{position:absolute;inset:0;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:2}
+.ring .t{stroke:var(--line)}
+.ring .p{stroke:url(#g);stroke-linecap:round;transition:stroke-dashoffset 1s linear;filter:drop-shadow(0 0 6px rgba(227,201,143,.7))}
+.halo{position:absolute;inset:14%;border-radius:50%;background:radial-gradient(circle,rgba(227,201,143,.2),transparent 68%);animation:breathe 5s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.18);opacity:.6}}
+.scene{width:112px;height:112px;perspective:700px;cursor:pointer;position:relative;z-index:2}
+.cube{position:relative;width:100%;height:100%;transform-style:preserve-3d;transform:rotateX(-24deg) rotateY(32deg);transition:transform 1.5s cubic-bezier(.15,.8,.2,1)}
+.idle .cube{animation:idle 6s ease-in-out infinite alternate}
+@keyframes idle{to{transform:rotateX(-14deg) rotateY(58deg)}}
+.face{position:absolute;inset:0;border-radius:22px;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:20px;gap:2px;
+background:linear-gradient(145deg,rgba(62,72,66,.95),rgba(22,28,25,.95));border:1px solid rgba(255,255,255,.3);box-shadow:inset 0 0 28px rgba(227,201,143,.18)}
+.face u{place-self:center;width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3cf,var(--gold) 55%,var(--gold2));box-shadow:0 0 10px rgba(227,201,143,.8);visibility:hidden}
+.face u.on{visibility:visible}
+.f1{transform:translateZ(56px)}.f2{transform:rotateY(90deg) translateZ(56px)}.f3{transform:rotateX(90deg) translateZ(56px)}
+.f4{transform:rotateX(-90deg) translateZ(56px)}.f5{transform:rotateY(-90deg) translateZ(56px)}.f6{transform:rotateY(180deg) translateZ(56px)}
+.shadow{position:absolute;bottom:24%;width:90px;height:16px;border-radius:50%;background:rgba(0,0,0,.5);filter:blur(10px);z-index:1}
+.clock{text-align:center;font:300 52px/1 var(--serif);letter-spacing:.06em;font-variant-numeric:tabular-nums;margin-top:6px}
+.cap{text-align:center;color:var(--mute);font-size:14px;letter-spacing:.12em;margin:10px 0 0;min-height:24px;transition:opacity .4s}
+.ctl{display:flex;justify-content:center;gap:18px;margin-top:8px;min-height:26px}
+.lnk{background:none;border:0;color:var(--mute);font:300 13px var(--sans);letter-spacing:.2em;cursor:pointer;padding:4px 6px;border-bottom:1px solid transparent}
+.lnk:hover{color:var(--gold);border-color:var(--gold)}
+.cta{display:block;margin:20px auto 0;font:500 16px var(--sans);letter-spacing:.3em;text-indent:.3em;color:#1b1608;background:linear-gradient(135deg,#f1dca6,var(--gold2));border:0;border-radius:99px;padding:15px 46px;cursor:pointer;box-shadow:0 14px 34px -10px rgba(227,201,143,.7);transition:transform .2s}
+.cta:active{transform:scale(.96)}
+/* move card */
+#move{display:none;margin-top:44px}
+.card{background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid var(--line);border-radius:26px;padding:20px 20px 22px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 30px 70px -30px rgba(0,0,0,.8);animation:rise .9s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(34px) scale(.97)}}
+.no{font-size:11px;letter-spacing:.4em;color:var(--gold);margin-bottom:8px}
+.nm{font:500 21px/1.5 var(--serif);margin:0 0 10px;letter-spacing:.03em}
+.tg span{font-size:12px;letter-spacing:.12em;color:var(--sage);border:1px solid rgba(143,191,160,.35);padding:2px 12px;border-radius:99px;margin-right:6px}
+.vid{position:relative;width:min(100%,300px);aspect-ratio:9/16;margin:18px auto;border-radius:20px;overflow:hidden;background:#000;box-shadow:0 20px 50px -18px #000,0 0 0 1px var(--line)}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.warm{font:300 15px/1.9 var(--serif);color:var(--ink);text-align:center;margin:4px 0 16px;opacity:.9}
+.row{display:flex;gap:10px}
+.btn{flex:1;text-align:center;font:400 14px var(--sans);letter-spacing:.16em;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:14px;padding:13px 6px;cursor:pointer;text-decoration:none;transition:.3s}
+.btn:hover{border-color:var(--gold);color:var(--gold)}
+.btn.p{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1b1608;border-color:transparent;font-weight:500}
+.btn.p:hover{color:#1b1608;filter:brightness(1.08)}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.ytl{display:block;text-align:center;margin-top:12px;font-size:12px;letter-spacing:.2em;color:var(--mute);text-decoration:none}
+/* toast */
+#toast{position:fixed;left:50%;top:max(20px,env(safe-area-inset-top));transform:translate(-50%,-140%);background:rgba(20,26,23,.85);border:1px solid rgba(227,201,143,.45);color:var(--gold);padding:12px 24px;border-radius:99px;font:400 14px var(--sans);letter-spacing:.14em;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:transform .6s cubic-bezier(.2,.9,.2,1);z-index:30;white-space:nowrap}
+#toast.show{transform:translate(-50%,0)}
+/* finish */
+#fin{position:fixed;inset:0;z-index:40;display:none;place-items:center;padding:24px;background:rgba(6,10,8,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+#fin.show{display:grid;animation:fade .8s}
+@keyframes fade{from{opacity:0}}
+.fcard{width:min(420px,100%);text-align:center;padding:40px 26px 28px;border-radius:30px;background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.03));border:1px solid rgba(227,201,143,.4);box-shadow:0 0 90px -20px rgba(227,201,143,.5);animation:rise 1s cubic-bezier(.2,.8,.2,1)}
+.fcard .big{font:300 30px/1.5 var(--serif);margin:0 0 10px}
+.fcard .big em{font-style:normal;color:var(--gold)}
+.fcard p{color:var(--mute);margin:0 0 22px;font-size:15px}
+.fn{display:flex;gap:10px;margin-bottom:24px}
+#fx{position:fixed;inset:0;z-index:50;pointer-events:none}
+footer{margin-top:60px;text-align:center;color:var(--mute);font-size:12px;letter-spacing:.1em;line-height:2}
 footer a{color:var(--mute)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<div class="aura"><i></i><i></i><i></i></div><div class="grain"></div>
+<div id="toast"></div>
 <main>
-<h1>🎲 運動骰子</h1>
-<p class="sub">每天一點點的健康零食。設定時間、擲骰子，跟著大愛真健康的短影片動一動。</p>
-
-<section class="card">
-<h2>① 今天想動多久？</h2>
-<div class="chips" id="mins"></div>
-</section>
-
-<section class="card">
-<h2>② 想動身體哪個部位？（可複選，不選＝全部）</h2>
-<div class="chips" id="cats"></div>
-</section>
-
-<section class="card">
-<div class="timer" id="clock">05:00</div>
-<div class="bar"><i id="fill"></i></div>
-<div class="meta"><span id="count">已完成 0 個動作</span><span id="pool"></span></div>
-<button id="dice" aria-label="擲骰子">🎲</button>
-<p class="hint" id="hint">按一下骰子開始</p>
-</section>
-
-<section class="card" id="result">
-<div class="player" id="player"></div>
-<p class="name" id="name"></p>
-<div class="tags" id="tags"></div>
-<div class="row">
-<a class="btn" id="yt" target="_blank" rel="noopener">在 YouTube 開啟</a>
-<button class="btn p" id="again">再擲一次 🎲</button>
+<div class="eyebrow"><span>Health Snack · 健康零食</span><button id="snd" aria-label="音效">♪</button></div>
+<h1 id="hi">你好，<em>今天</em>也辛苦了。</h1>
+<p class="lead" id="lead">不用一小時，只要幾分鐘。給身體一點溫柔。</p>
+<div class="stats">
+<div class="stat"><b id="s1">0</b><span>連續天數</span></div>
+<div class="stat"><b id="s2">0</b><span>今日動作</span></div>
+<div class="stat"><b id="s3">0</b><span>累計分鐘</span></div>
 </div>
-</section>
 
-<section class="card done" id="done">
-<div style="font-size:48px">🎉</div>
-<p class="name">時間到！你完成了 <span id="n">0</span> 個動作</p>
-<p class="sub">今天的健康零食吃完了，明天再來。</p>
-<button class="btn p" id="restart" style="width:100%">再來一輪</button>
-</section>
+<div class="sec"><p class="lab">給自己多少時間</p><div class="chips" id="mins"></div></div>
+<div class="sec"><p class="lab">今天想照顧哪裡</p><div class="chips" id="cats"></div></div>
 
-<footer>影片來源：<a href="https://www.youtube.com/@daaitvsport/shorts" target="_blank" rel="noopener">大愛真健康 YouTube 頻道</a>。運動前請量力而為，不適請停止。</footer>
+<div class="stage idle" id="stage">
+<svg class="ring" viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e4b0"/><stop offset="1" stop-color="#b8975a"/></linearGradient></defs>
+<circle class="t" cx="50" cy="50" r="48.5"/><circle class="p" id="arc" cx="50" cy="50" r="48.5" stroke-dasharray="304.7" stroke-dashoffset="304.7"/></svg>
+<div class="halo"></div><div class="shadow"></div>
+<div class="scene" id="scene" role="button" aria-label="擲骰子"><div class="cube" id="cube"></div></div>
+</div>
+<div class="clock" id="clock">05:00</div>
+<p class="cap" id="cap">輕觸骰子，讓今天的動作自己出現</p>
+<div class="ctl"><button class="lnk" id="pause" style="display:none">暫停</button><button class="lnk" id="reset" style="display:none">重新開始</button></div>
+<button class="cta" id="go">擲  骰  子</button>
+
+<section id="move"><div class="card">
+<div class="no" id="no"></div><h2 class="nm" id="nm"></h2><div class="tg" id="tg"></div>
+<div class="vid" id="vid"></div>
+<p class="warm" id="warm"></p>
+<div class="row"><button class="btn" id="skip">換一個</button><button class="btn p" id="ok">我做完了 ✓</button></div>
+<a class="ytl" id="yt" target="_blank" rel="noopener">影片無法播放？在 YouTube 開啟 ↗</a>
+</div></section>
+
+<footer>影片來源 · <a href="https://www.youtube.com/@daaitvsport/shorts" target="_blank" rel="noopener">大愛真健康</a><br>請量力而為，感到不適請立即停止</footer>
 </main>
+
+<div id="fin"><div class="fcard">
+<div style="font-size:42px">✨</div>
+<p class="big" id="fbig"></p><p id="fsub"></p>
+<div class="fn"><div class="stat"><b id="f1">0</b><span>本次動作</span></div><div class="stat"><b id="f2">0</b><span>連續天數</span></div><div class="stat"><b id="f3">0</b><span>累計分鐘</span></div></div>
+<button class="btn p" id="again" style="width:100%;flex:none">再來一輪</button>
+</div></div>
+<canvas id="fx"></canvas>
+
 <script>
 const V=[{"id": "D6qepsmWNSY", "t": "腰常常卡卡不順，左右轉轉更靈活", "c": ["腰背"]}, {"id": "XtWnmobnSbs", "t": "靠牆運動，鍛練上肢力量", "c": ["全身"]}, {"id": "XBwzyD_dnVI", "t": "等待湯煮滾，順便來運動", "c": ["肩頸", "腰背"]}, {"id": "T6A82vAd64M", "t": "煮菜等待時間，順便來動一動", "c": ["全身"]}, {"id": "wc-pnDTfLxw", "t": "廚房忙不停？腿腳也要鬆一鬆！", "c": ["腿腳"]}, {"id": "nKz2tJp0YtE", "t": "洗完菜甩甩手！讓雙手更靈活", "c": ["手臂手腕"]}, {"id": "VMAEwRavaJU", "t": "轉身不順暢？煮飯時也能動一動", "c": ["全身"]}, {"id": "Qqr9VP941Zg", "t": "2招改善腰痠背痛", "c": ["腰背"]}, {"id": "CyquC9S1PBs", "t": "壓力大肩膀好緊繃", "c": ["肩頸"]}, {"id": "Q4rGNaLPDgs", "t": "站一整天腿好痠痛，一分鐘下肢伸展", "c": ["腿腳"]}, {"id": "rjfBV9AK95s", "t": "沒時間運動？坐著也能動", "c": ["全身"]}, {"id": "BowkwTqvwMM", "t": "五行療癒操 均衡運動更健康", "c": ["全身"]}, {"id": "BdzU9S0mbfY", "t": "媽媽辛苦了，三招教妳遠離媽媽手", "c": ["手臂手腕"]}, {"id": "jepkSnZkeVk", "t": "爬山腿好酸，1分鐘教你輕鬆伸展不緊繃", "c": ["腿腳"]}, {"id": "RhtqJbdUt_w", "t": "腳無力怕跌到，最適合長者的居家運動", "c": ["腿腳"]}, {"id": "LIIAwZ9c-uo", "t": "常常慢半拍，傳接球練反應", "c": ["全身"]}, {"id": "fU0Y8m-LRbM", "t": "彈力球轉肩不卡卡", "c": ["肩頸"]}, {"id": "o47iFTSGT3c", "t": "深蹲時膝蓋卡卡的？你真的蹲對了嗎？𝟭分鐘教你正確深蹲", "c": ["腿腳"]}, {"id": "1k_wReCuObU", "t": "一招解除脖子緊繃感", "c": ["肩頸"]}, {"id": "7z-6YiiWYlA", "t": "肩膀卡千萬別亂轉！教你安全放鬆不受傷", "c": ["肩頸"]}, {"id": "kyPHKok4cSA", "t": "1分鐘放鬆上背，身體好輕鬆", "c": ["腰背"]}, {"id": "OeUhpjsuqi0", "t": "小腿水腫怎麼消？兩招消除腫脹緊繃", "c": ["腿腳"]}, {"id": "9puLh5ebEgQ", "t": "一招教你正確用按摩球 肩頸僵硬痠痛按摩", "c": ["肩頸"]}, {"id": "8KNApleuV9Q", "t": "腰酸背痛舒緩操", "c": ["腰背"]}, {"id": "adgRb-lTXXc", "t": "肩頸緊繃必看！", "c": ["肩頸"]}, {"id": "riujAHRiuSU", "t": "你也有圓肩或駝背困擾嗎？一招改善圓肩", "c": ["肩頸", "腰背"]}, {"id": "pyfm4WqeL4k", "t": "現在馬上試試看！30 秒肩頸放鬆術", "c": ["肩頸"]}, {"id": "TSeo_-uLYCA", "t": "腿麻、屁股痛一招教你紓解不適", "c": ["腿腳"]}, {"id": "TpBn6ddrn4o", "t": "長輩最怕閃到腰？這套動態伸展保護你", "c": ["腰背"]}, {"id": "7Unv0-QGqa0", "t": "呼吸伸展一下，秒變「入睡體質」", "c": ["胸腹核心"]}, {"id": "kFy0MAnwTu0", "t": "起床也要有SOP！一招教你安全起床", "c": ["全身"]}, {"id": "71LjcRm9sZQ", "t": "鍵盤手救星，30秒手指舒緩操", "c": ["手臂手腕"]}, {"id": "L6iwS8CcftI", "t": "久坐族必學每天30秒，讓你的腰不再酸痛！", "c": ["腰背"]}, {"id": "RbJE0RAMFQA", "t": "記住這個動作，對你的手腕好一點！", "c": ["手臂手腕"]}, {"id": "TC0EcdXuRtY", "t": "30 秒肩頸放鬆術 現在馬上試試看！", "c": ["肩頸"]}, {"id": "svoq-cwFP2Q", "t": "什麼！滑鼠、手機也能成為你的運動夥伴！", "c": ["手臂手腕"]}, {"id": "elqO6wS43I4", "t": "每天30秒，你的眼睛和肩頸會感謝你", "c": ["肩頸"]}, {"id": "3LxTMUGD6IM", "t": "來看看這兩種坐姿，看看你是哪一種！", "c": ["全身"]}, {"id": "S8OzLtpiuWM", "t": "你能撐多久，辦公室運動 30 秒核心挑戰！", "c": ["胸腹核心"]}, {"id": "uUorA5-fmeg", "t": "辦公室偷偷瘦， 3 個不動聲色的運動", "c": ["全身"]}, {"id": "yGNzFxRqtbE", "t": "椅子就是你的健身房！辦公室版馬甲線運動", "c": ["胸腹核心"]}, {"id": "E0lvuHzLRTc", "t": "老闆看不出來的兩招椅子減脂術！", "c": ["全身"]}, {"id": "gkCB4icLTMo", "t": "訓練呼吸心寬暢", "c": ["胸腹核心"]}, {"id": "G0gqUuld5vM", "t": "伸展活化眼頸肩", "c": ["肩頸"]}, {"id": "z5_ZthbKlCk", "t": "伸展擴胸好呼吸", "c": ["胸腹核心"]}, {"id": "6KWKqTxKHzw", "t": "活化肩背增肌力", "c": ["肩頸", "腰背"]}, {"id": "PeIW92yDkhQ", "t": "靜態伸展消疲勞", "c": ["全身"]}, {"id": "VI5b0LIquBs", "t": "腦力UP第二集!這次不只動手還要動腳喔🦶一起來挑戰你的大腦 🧠", "c": ["手臂手腕", "腿腳"]}, {"id": "iUsxi_BpmHw", "t": "腦力UP，動動雙手防失智！一起來挑戰你的大腦 🧠詳細分解動作請點連結", "c": ["手臂手腕"]}, {"id": "aB-v8ORlNcE", "t": "你擔心失智嗎？一定要學的4招健口操動作跟著柏任每天一起做3次，讓大腦年輕有活力！", "c": ["全身"]}, {"id": "-DoIfwG_w-0", "t": "原來這樣蹲會傷膝蓋@@ 我們都做錯了~~~柏任蹲給你看 怎樣才是正確深蹲姿勢", "c": ["腿腳"]}, {"id": "KoPE9G4Htew", "t": "撿東西不要彎腰 小心姿勢錯誤會傷腰 柏任揭露正確姿勢 原來是這樣做", "c": ["腰背"]}, {"id": "sccET3xt4rE", "t": "85歲長者腳抬不起動不了，柏任手把手\"抓腳\"指導", "c": ["手臂手腕", "腿腳"]}, {"id": "DnRq30kiu8Y", "t": "阿嬤跳\"抖肩舞\"瞬間變\"舅公\"?! 神奇洗腦運動~~抖肩舞 有跳有保庇", "c": ["肩頸"]}];
 const $=id=>document.getElementById(id);
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const MINS=[1,3,5,10,15];
-let minutes=5,left=300,timer=null,done=0,last=null,sel=new Set();
-const cats=[...new Set(V.flatMap(v=>v.c))].sort((a,b)=>V.filter(v=>v.c.includes(b)).length-V.filter(v=>v.c.includes(a)).length);
-const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
-function draw(){ $('clock').textContent=fmt(left); $('fill').style.width=(100-left/(minutes*60)*100)+'%'; $('count').textContent='已完成 '+done+' 個動作'; $('pool').textContent='可抽 '+pool().length+' 支'}
-function pool(){return V.filter(v=>!sel.size||v.c.some(c=>sel.has(c)))}
-function setMin(m){minutes=m;stop();left=m*60;$('done').style.display='none';draw();
-  document.querySelectorAll('#mins .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==m))}
-MINS.forEach(m=>{const b=document.createElement('button');b.className='chip';b.dataset.m=m;b.textContent=m+' 分鐘';b.onclick=()=>{$('custom').value='';setMin(m)};$('mins').append(b)});
-const ci=document.createElement('input');ci.id='custom';ci.className='custom';ci.type='number';ci.min=1;ci.max=120;ci.placeholder='自訂';
-ci.onchange=()=>{const m=Math.max(1,Math.min(120,+ci.value||0));if(m)setMin(m)};$('mins').append(ci);
+let minutes=5,total=300,left=300,timer=null,running=false,done=0,cur=null,last=null,sel=new Set(),rx=-24,ry=32,seen=[],sound=LS.get('snd',true);
+
+/* greeting */
+(function(){const h=new Date().getHours();
+ const g=h<5?['夜深了，','先放鬆一下身體。']:h<11?['早安，','先喚醒身體。']:h<14?['午安，','離開座位，動一動。']:h<18?['午後，','給緊繃的肩膀一點空間。']:['晚安，','讓一天的疲憊慢慢鬆開。'];
+ $('hi').innerHTML=g[0]+'<em>'+g[1]+'</em>'}());
+
+/* stats */
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+function streak(){const days=LS.get('days',{});let n=0,d=new Date();if(!days[today()])d.setDate(d.getDate()-1);
+ for(;;){const k=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();if(days[k]){n++;d.setDate(d.getDate()-1)}else break}return n}
+function stats(){const days=LS.get('days',{});$('s1').textContent=streak();$('s2').textContent=days[today()]||0;$('s3').textContent=Math.round(LS.get('secs',0)/60)}
+function addMove(){const days=LS.get('days',{});days[today()]=(days[today()]||0)+1;LS.set('days',days);stats()}
+stats();
+
+/* dice */
+const PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+const cube=$('cube');
+for(let i=1;i<=6;i++){const f=document.createElement('div');f.className='face f'+i;
+ for(let j=0;j<9;j++){const u=document.createElement('u');if(PIPS[i].includes(j))u.className='on';f.append(u)}cube.append(f)}
+const ORI={1:[0,0],2:[0,-90],3:[-90,0],4:[90,0],5:[0,90],6:[0,180]};
+function spin(){const face=1+Math.floor(Math.random()*6),o=ORI[face];
+ rx=Math.round(rx/360)*360+720+o[0];ry=Math.round(ry/360)*360+1080+o[1];
+ $('stage').classList.remove('idle');cube.style.animation='none';
+ cube.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`}
+
+/* chips */
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.max(0,s%60)).padStart(2,'0');
+function draw(){$('clock').textContent=fmt(left);$('arc').style.strokeDashoffset=304.7*(1-(total-left)/total)}
+function setMin(m){minutes=m;total=left=m*60;stopT();draw();
+ document.querySelectorAll('#mins .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==m))}
+MINS.forEach(m=>{const b=document.createElement('button');b.className='chip';b.dataset.m=m;b.textContent=m+' 分鐘';b.onclick=()=>{ci.value='';resetAll();setMin(m)};$('mins').append(b)});
+const ci=document.createElement('input');ci.className='custom';ci.type='number';ci.min=1;ci.max=120;ci.placeholder='自訂';
+ci.onchange=()=>{const m=Math.max(1,Math.min(120,+ci.value||0));if(m){resetAll();setMin(m)}};$('mins').append(ci);
+const cats=[...new Set(V.flatMap(v=>v.c))];
+const order=['肩頸','腰背','手臂手腕','腿腳','胸腹核心','全身'];cats.sort((a,b)=>order.indexOf(a)-order.indexOf(b));
 cats.forEach(c=>{const b=document.createElement('button');b.className='chip';b.textContent=c;b.setAttribute('aria-pressed','false');
- b.onclick=()=>{sel.has(c)?sel.delete(c):sel.add(c);b.setAttribute('aria-pressed',sel.has(c));draw()};$('cats').append(b)});
-function stop(){clearInterval(timer);timer=null}
-function start(){if(timer)return;timer=setInterval(()=>{left--;draw();if(left<=0){stop();finish()}},1000)}
-function finish(){left=0;draw();$('n').textContent=done;$('done').style.display='block';$('hint').textContent='';
- try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}$('done').scrollIntoView({behavior:'smooth'})}
+ b.onclick=()=>{sel.has(c)?sel.delete(c):sel.add(c);b.setAttribute('aria-pressed',sel.has(c));seen=[]};$('cats').append(b)});
+const pool=()=>V.filter(v=>!sel.size||v.c.some(c=>sel.has(c)));
+
+/* timer */
+function startT(){if(timer)return;running=true;$('pause').style.display='';$('reset').style.display='';$('pause').textContent='暫停';
+ timer=setInterval(()=>{left--;draw();if(left<=0){stopT();finish()}},1000)}
+function stopT(){clearInterval(timer);timer=null;running=false}
+$('pause').onclick=()=>{if(timer){stopT();$('pause').textContent='繼續';$('cap').textContent='休息一下也很好'}else{startT();$('cap').textContent='繼續，慢慢來'}};
+function resetAll(){stopT();done=0;cur=null;last=null;seen=[];left=total=minutes*60;$('move').style.display='none';$('vid').innerHTML='';
+ $('pause').style.display=$('reset').style.display='none';$('cap').textContent='輕觸骰子，讓今天的動作自己出現';$('go').textContent='擲  骰  子';draw()}
+$('reset').onclick=resetAll;
+
+/* warm words */
+const WARM=['不用做到完美，做了就很棒。','跟著呼吸，吸氣，慢慢吐氣。','感受一下，身體正在說謝謝。','今天的你，比昨天更照顧自己。','不痛的範圍內，輕輕做就好。','把注意力放回身體，其餘先放一邊。','每一個小動作，都是對自己的溫柔。','慢一點沒關係，你正在變好。'];
+const PRAISE=['做得好，身體記得你的用心 ✨','又為自己存下一份健康 🌿','好棒，繼續保持這份溫柔','你比想像中更有毅力 ☀️','這一口健康零食，吃得真漂亮'];
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+let tt;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),2600)}
+
+/* roll */
 function roll(){
-  const p=pool();if(!p.length)return;
-  if(left<=0){left=minutes*60;done=0;$('done').style.display='none'}
-  const d=$('dice');d.classList.remove('roll');void d.offsetWidth;d.classList.add('roll');
-  let v;do{v=p[Math.floor(Math.random()*p.length)]}while(p.length>1&&last&&v.id===last.id);
-  if(last)done++;last=v;
-  setTimeout(()=>{
-    $('player').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+v.id+'?rel=0&playsinline=1" allow="accelerometer;autoplay;encrypted-media;picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
-    $('name').textContent=v.t;$('tags').innerHTML=v.c.map(c=>'<span>'+c+'</span>').join('');
-    $('yt').href='https://www.youtube.com/shorts/'+v.id;
-    $('result').style.display='block';$('hint').textContent='跟著影片動一動，做完再擲一次';
-    draw();$('result').scrollIntoView({behavior:'smooth',block:'nearest'});
-  },650);
-  start();
+ const p=pool();if(!p.length)return;
+ if(left<=0)resetAll();
+ let c=p.filter(v=>!seen.includes(v.id));if(!c.length){seen=[];c=p}
+ let v;do{v=rnd(c)}while(c.length>1&&last&&v.id===last.id);
+ last=v;seen.push(v.id);cur=v;
+ spin();beep(520,.05);
+ $('cap').textContent='骰子轉動中⋯';$('go').disabled=true;
+ setTimeout(()=>{
+  $('go').disabled=false;$('go').textContent='再擲一次';
+  $('no').textContent='NO.'+String(done+1).padStart(2,'0')+' · 今日的動作';
+  $('nm').textContent=v.t;$('tg').innerHTML=v.c.map(c=>'<span>'+c+'</span>').join('');
+  $('vid').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+v.id+'?rel=0&playsinline=1" allow="accelerometer;autoplay;encrypted-media;picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+  $('warm').textContent=rnd(WARM);$('yt').href='https://www.youtube.com/shorts/'+v.id;
+  const m=$('move');m.style.display='block';const cd=m.firstElementChild;cd.style.animation='none';void cd.offsetWidth;cd.style.animation='';
+  $('cap').textContent='跟著影片，輕輕動一動';
+  setTimeout(()=>m.scrollIntoView({behavior:'smooth',block:'start'}),120);
+  beep(784,.08);
+ },1350);
+ startT();
 }
-$('dice').onclick=roll;$('again').onclick=roll;
-$('restart').onclick=()=>{stop();left=minutes*60;done=0;last=null;$('done').style.display='none';$('result').style.display='none';$('player').innerHTML='';$('hint').textContent='按一下骰子開始';draw();window.scrollTo({top:0,behavior:'smooth'})};
+$('go').onclick=roll;$('scene').onclick=roll;$('skip').onclick=roll;
+$('ok').onclick=()=>{if(!cur)return;done++;addMove();toast(rnd(PRAISE));burst(innerWidth/2,innerHeight*.7,36);beep(880,.1);cur=null;
+ $('ok').disabled=true;setTimeout(()=>{$('ok').disabled=false},900);
+ if(left>0)setTimeout(roll,1100);}
+
+/* finish */
+function finish(){
+ LS.set('secs',LS.get('secs',0)+total);stats();
+ const n=done;
+ $('fbig').innerHTML=n?'今天的你，<br><em>值得被好好對待</em>':'時間到了，<br><em>謝謝你停下來</em>';
+ $('fsub').textContent=n?('你為身體完成了 '+n+' 個動作。明天，也這樣溫柔地對自己吧。'):'下一次，試著讓身體多動一點點。';
+ $('f1').textContent=n;$('f2').textContent=streak();$('f3').textContent=Math.round(LS.get('secs',0)/60);
+ $('fin').classList.add('show');try{navigator.vibrate&&navigator.vibrate([180,90,180])}catch(e){}
+ [0,350,700].forEach(t=>setTimeout(()=>burst(innerWidth*(.25+Math.random()*.5),innerHeight*.35,70),t));
+ [523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.35),i*160));
+}
+$('again').onclick=()=>{$('fin').classList.remove('show');resetAll();scrollTo({top:0,behavior:'smooth'})};
+
+/* sound */
+let ac;function beep(f,d){if(!sound)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();
+ o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,ac.currentTime);g.gain.exponentialRampToValueAtTime(.08,ac.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d+.25);
+ o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d+.3)}catch(e){}}
+function sndUI(){$('snd').style.opacity=sound?1:.35;$('snd').title=sound?'音效：開':'音效：關'}
+$('snd').onclick=()=>{sound=!sound;LS.set('snd',sound);sndUI();beep(660,.05)};sndUI();
+
+/* confetti */
+const cv=$('fx'),cx=cv.getContext('2d');let ps=[],raf;
+function size(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}size();addEventListener('resize',size);
+const COL=['#f6e4b0','#e3c98f','#b8975a','#8fbfa0','#ffffff'];
+function burst(x,y,n){for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,s=2+Math.random()*7;ps.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-4,r:2+Math.random()*3.5,c:rnd(COL),l:1,rot:Math.random()*6,vr:(Math.random()-.5)*.3})}if(!raf)raf=requestAnimationFrame(tick)}
+function tick(){cx.clearRect(0,0,innerWidth,innerHeight);ps=ps.filter(p=>p.l>0);
+ for(const p of ps){p.vy+=.18;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;p.l-=.011;cx.save();cx.globalAlpha=Math.max(p.l,0);cx.translate(p.x,p.y);cx.rotate(p.rot);cx.fillStyle=p.c;cx.fillRect(-p.r,-p.r/2,p.r*2,p.r);cx.restore()}
+ raf=ps.length?requestAnimationFrame(tick):null}
+
 setMin(5);
 </script>
 </body>
